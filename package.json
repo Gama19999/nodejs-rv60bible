@@ -1,0 +1,36 @@
+{
+  "name": "nodejs-rv60bible",
+  "version": "1.0.0",
+  "description": "Backend interacting with the database storing the bible versions",
+  "keywords": [
+    "biblia",
+    "reina valera",
+    "electron"
+  ],
+  "homepage": "https://github.com/Gama19999/electron-rv60bible#readme",
+  "bugs": {
+    "url": "https://github.com/Gama19999/electron-rv60bible/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gama19999/electron-rv60bible.git"
+  },
+  "license": "ISC",
+  "author": {
+    "name": "GAMARS",
+    "email": "gama.rios0110@gmail.com",
+    "url": "https://github.com/Gama19999/electron-himnario-asd.git"
+  },
+  "type": "commonjs",
+  "main": "server\\main.js",
+  "scripts": {
+    "start": "node server\\backend.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "sqlite3": "^5.1.7"
+  }
+}
