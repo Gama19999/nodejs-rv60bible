@@ -14,13 +14,13 @@
     "NIV",
     "NKJV"
   ],
-  "homepage": "https://github.com/Gama19999/electron-rv60bible#readme",
+  "homepage": "https://github.com/Gama19999/nodejs-rv60bible.git#readme",
   "bugs": {
-    "url": "https://github.com/Gama19999/electron-rv60bible/issues"
+    "url": "https://github.com/Gama19999/nodejs-rv60bible.git/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Gama19999/electron-rv60bible.git"
+    "url": "git+https://github.com/Gama19999/nodejs-rv60bible.git"
   },
   "license": "ISC",
   "author": {
