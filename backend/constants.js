@@ -1,3 +1,6 @@
+/** App databases folder name */
+const APP_DATABASES = 'app_databases'
+
 /** App allowed colors */
 const COLORS = ['normal', 'favourite', 'color1', 'color2', 'color3', 'color4']
 
@@ -123,6 +126,7 @@ const DEFRAGMENT_EN = 'Defragmented appUsage DB'
  */
 
 module.exports = {
+    APP_DATABASES,
     COLORS,
     BY_QUOTE,
     MIN_TEXT_LEN,

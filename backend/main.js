@@ -6,11 +6,11 @@ const { onError, isVerseBodyValid, isClientReportValid } = require('./util')
 const { InvalidURLParam, InvalidRequestBody, AppGeneralEx } = require('./exceptions')
 
 const app = express()
-const appName = 'rv60bible'
+const appName = 'node-rv60bible'
 const appVersion = '2.1.0'
 const allowedCORS = /^(http:\/\/127\.0\.0\.1:\d+|http:\/\/localhost:\d+)$/;
 const address = '127.0.0.1'
-const port = 8001//0
+const port = 8001 // Environment => NodeJS
 const routes = {
     root: '/',
     versions: '/versions',
@@ -38,12 +38,12 @@ app.use(cors({
 /** Http server that handles incoming connections @type {import('http').Server} */
 const server = app.listen(port, address, () => {
     console.log(`${appName} (v${appVersion}) is running`)
-    console.log(`Server listening on (http://${server.address().address}:${server.address().port}`) 
+    console.log(`Server listening on (http://${server.address().address}:${server.address().port})`) 
 })
 
 // API information — GET (/)
 app.get(routes.root, (req, res) => {
-    const msg = { msg: `${appName} (v${appVersion}) is running`, extra: `Server listening on (http://${server.address().address}:${server.address().port}` }
+    const msg = { msg: `${appName} (v${appVersion}) is running`, extra: `Server listening on (http://${server.address().address}:${server.address().port})` }
     res.status(200).json(msg)
 })
 
@@ -168,14 +168,19 @@ app.use((req, res) => {
 })
 
 /** 
- * Closes erver opened connections before program exit
+ * Closes server opened connections before program exit
  * @param {any} val Exit value
  */
-function closeResources(val) {
+function closeServer(val) {
     console.log('EXIT', val)
     server.close(() => console.log(`${appName} (v${appVersion}) stopped listening`))
 }
 
-process.on('exit', closeResources)
-process.on('SIGINT', closeResources)
-process.on('SIGTERM', closeResources)
+/** @returns {string} The running server address as `http://127.0.0.1:*` */
+function getServerAddress() {
+    return `http://${server.address().address}:${server.address().port}`
+}
+
+process.on('exit', closeServer)
+process.on('SIGINT', closeServer)
+process.on('SIGTERM', closeServer)

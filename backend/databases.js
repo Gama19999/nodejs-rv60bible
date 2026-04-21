@@ -1,7 +1,7 @@
 const betterSqlite = require('better-sqlite3')
 const Database = require('better-sqlite3')
 const path = require('node:path')
-const { APP_USAGE, APP_FEEDBACK, SQLITE_TIMEOUT, VERSION_LIST } = require('./constants')
+const { APP_DATABASES, APP_USAGE, APP_FEEDBACK, SQLITE_TIMEOUT, VERSION_LIST } = require('./constants')
 
 /** @type {{[k: string]: DBEntity}} */
 const DB_ENTITIES = {
@@ -25,7 +25,7 @@ const DB_ENTITIES = {
  * @returns {string} App database file path
  */
 function getDatabasePath(file) {
-    return path.join(__dirname, '..', 'databases', file) // Environment => Node.js
+    return path.join(__dirname, '..', APP_DATABASES, file) // Environment => NodeJS
 }
 
 /**

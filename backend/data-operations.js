@@ -126,7 +126,7 @@ const DATA_OPERATIONS = {
             if (b && v) {
                 const result = getDatabase(APP_USAGE).db.prepare(QUERIES.addFavourite).run(versionKey, +b.bookId, +v.verseId, +inVerse.isFavourite, color)
                 const template = isEnglish(versionKey) ? FAVOURITE_ADDED_EN : FAVOURITE_ADDED_ES
-                const msg = replace(template, b.bookAbr, v.chapterId, v.verseOrdinal)
+                const msg = replace(template, b.abr, v.chapterId, v.verseOrdinal)
                 return { msg: msg, newId: result.lastInsertRowid }
             } else throw new DataOperationEx('Cannot add favourite - Invalid inVerse')
         } else throw new DataOperationEx('Verse already in favourites')
@@ -225,7 +225,7 @@ const DATA_OPERATIONS = {
     },
     /** @returns {UpdateResp} Update success info */
     defragment: () => {
-        const appUsageDB = getDatabase(APP_USAGE).db.exec('VACCUM')
+        const appUsageDB = getDatabase(APP_USAGE).db.exec('VACUUM')
         return { msg: DEFRAGMENT_EN, changes: 0 }
     },
 }
